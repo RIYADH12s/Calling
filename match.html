@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Match | Chat & Video App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <div class="app-header">
+      <h2>Match</h2>
+      <div id="coinBadge"></div>
+    </div>
+
+    <div class="page-content">
+      <div class="match-page">
+        <div class="match-circle">🎲</div>
+        <p>Tap the button below to find a random user for a video call.</p>
+        <button class="match-btn" id="matchBtn">Find Match</button>
+        <p class="match-status" id="matchStatus"></p>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+  </div>
+
+  <!-- Insufficient coins modal -->
+  <div class="modal-overlay" id="lowCoinModal" style="display:none;">
+    <div class="modal-box">
+      <h3>Not Enough Coins</h3>
+      <p>You need at least 2 coins to start a call. Please recharge your coin balance to continue.</p>
+      <button id="closeLowCoinModal">OK</button>
+    </div>
+  </div>
+
+  <script type="module" src="match.js"></script>
+</body>
+</html>

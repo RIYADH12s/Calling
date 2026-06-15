@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Call | Chat & Video App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="call-container">
+    <div class="video-wrapper">
+      <video id="remoteVideo" autoplay playsinline></video>
+      <video id="localVideo" autoplay playsinline muted></video>
+
+      <div class="call-info">
+        <div class="call-pill" id="callTimer">00:00</div>
+        <div class="call-pill" id="coinPill">🪙 --</div>
+        <div class="call-pill" id="statusPill">Connecting...</div>
+      </div>
+
+      <!-- In-call chat overlay -->
+      <div class="chat-overlay" id="chatOverlay">
+        <div class="chat-overlay-header">
+          <span>Chat</span>
+          <span id="closeChatBtn" style="cursor:pointer;">✕</span>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Type a message..." />
+          <button id="sendChatBtn">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="call-controls">
+      <button class="call-btn mute" id="muteBtn">🎤</button>
+      <button class="call-btn chat" id="chatToggleBtn">💬</button>
+      <button class="call-btn end" id="endCallBtn">📞</button>
+    </div>
+  </div>
+
+  <!-- Out of coins modal -->
+  <div class="modal-overlay" id="outOfCoinsModal" style="display:none;">
+    <div class="modal-box">
+      <h3>Insufficient Coins</h3>
+      <p>You've run out of coins. The call has ended.</p>
+      <button id="goHomeFromModal">Go to Home</button>
+    </div>
+  </div>
+
+  <script type="module" src="call.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Chat & Video App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1>Create Account</h1>
+      <p class="error-msg" id="errorMsg"></p>
+      <input type="text" id="name" placeholder="Full name" />
+      <input type="email" id="email" placeholder="Email address" />
+      <input type="password" id="password" placeholder="Password (min 6 characters)" />
+      <button id="signupBtn">Sign Up</button>
+      <p>Already have an account? <a href="index.html">Login</a></p>
+      <p id="moduleWarning" style="display:none;color:#e11d48;font-size:12px;text-align:center;margin-top:10px;">
+        ⚠️ This page must be opened via a local web server (e.g. http://localhost), not by double-clicking the file. See README.md.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        if (!window.__signupModuleLoaded) {
+          document.getElementById("moduleWarning").style.display = "block";
+        }
+      }, 1500);
+    });
+  </script>
+  <script type="module" src="signup.js"></script>
+</body>
+</html>

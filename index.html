@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Chat & Video App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1>Welcome Back</h1>
+      <p class="error-msg" id="errorMsg"></p>
+      <input type="email" id="email" placeholder="Email address" />
+      <input type="password" id="password" placeholder="Password" />
+      <button id="loginBtn">Login</button>
+      <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+      <p id="moduleWarning" style="display:none;color:#e11d48;font-size:12px;text-align:center;margin-top:10px;">
+        ⚠️ This page must be opened via a local web server (e.g. http://localhost), not by double-clicking the file. See README.md.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Fallback: if the module script fails to load/execute (e.g. opened via file://),
+    // show a warning so the user knows why buttons aren't working.
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        if (!window.__loginModuleLoaded) {
+          document.getElementById("moduleWarning").style.display = "block";
+        }
+      }, 1500);
+    });
+  </script>
+  <script type="module" src="login.js"></script>
+</body>
+</html>
